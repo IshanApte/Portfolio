@@ -47,10 +47,10 @@ const App = () => {
               <About />
             </AnimatedSection> */}
             
-                        {/* Works Section - Dark background (originally Experience) */}
-            <AnimatedSection id="projects" isGray={false} delay={0.2}>
+            {/* Projects: animates its own cards in, so it skips the AnimatedSection fade */}
+            <section id="projects" className="relative z-0">
               <Works />
-            </AnimatedSection>
+            </section>
 
             {/* Experience Section - Gray background (originally Works) */}
             <AnimatedSection id="experience" isGray={true} delay={0.3}>

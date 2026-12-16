@@ -17,14 +17,10 @@ import reactLogo from '../assets/tech/reactjs.png';
 import aimlLogo from '../assets/tech/aiml.png';
 import sqlLogo from '../assets/tech/sql.png';
 
-import nerdlingImage from '../assets/NerdlingThumbnail.webp';
 import planningImage from '../assets/planning.png';
 // import plantImage from '../assets/plant.png';
 import bloomingtonBuzzImage from '../assets/Bloomington_buzz_app_img.webp';
 import superAgentImage from '../assets/gmailagent.png';
-import brainstormAIImage from '../assets/BrainstormAI.webp';
-import remindImage from '../assets/remind.webp'; // placeholder - update when image is provided
-import fallIntoFlowImage from '../assets/IndigoBooking.webp';
 
 
 
@@ -235,110 +231,95 @@ const testimonials = [
 
 // ... (navLinks, services, technologies, experiences, testimonials arrays)
 
+// Display order: the first project is the large card, the next two are medium,
+// the rest are small. `tagline` says what the project does, on its card and in
+// the project view. `story` is the thinking behind it, shown in the project view;
+// leave `happened` out until there is something real to say. The first link is the
+// main call to action.
 const projects = [
   {
-    name: "ReMind",
-    subtitle: "AI-powered research assistant",
-    tagline: "Turns dense textbooks into a chat that stays locked onto your current topic.",
-    impact: "A dynamic memory system for AI that adapts to topic flow, keeping retrieval aligned with the current conversation context.",
-    description: "Most RAG systems return the same results regardless of context. ReMind makes retrieval dynamic — storing semantic chunks, applying temporal decay, and reinforcing frequently accessed spans so relevant content stays on top, backed by confidence scoring and a heatmap UI for source transparency.",
-    tags: [
-      { name: "RAG", color: "blue-text-gradient" },
-      { name: "Next.js", color: "green-text-gradient" },
-      { name: "LangChain", color: "pink-text-gradient" },
-    ],
-  image: remindImage,
-  videoSrc: "/videos/BeyondRag.mp4",
-  imagePosition: "top",
-  imageScale: 0.84,
-  frame: "browser",
-  source_code_link: "https://github.com/IshanApte/ReMind",
-  live_demo_link: "https://remind-iota.vercel.app/",
-    case_study_link: "",
-  },
-  {
-    name: "Brainstorm AI",
-    subtitle: "Honest AI brainstorming partner",
-    tagline: "A roundtable of AIs that challenge your ideas instead of just agreeing.",
-    impact: "A system designed to reduce AI pandering and simulate the candid, creative energy of brainstorming with friends.",
-    description: "LLMs default to agreeing with you, trading productive tension for validation. Brainstorm AI fixes that with four agent personalities — Storm, Sage, Visionary, and Devil's Advocate — dynamically selected 1–3 per turn by a LangGraph supervisor and run in parallel for authentic, concurrent debate.",
-    tags: [
-      { name: "Node.js", color: "blue-text-gradient" },
-      { name: "LangChain.js", color: "green-text-gradient" },
-      { name: "REST", color: "pink-text-gradient" },
-    ],
-    image: brainstormAIImage,
-    videoSrc: "/videos/BrainstormAI.mp4",
-    imagePosition: "top",
-    imageScale: 0.8,
-    frame: "browser",
-    source_code_link: "https://github.com/IshanApte/BrainstormAI",
-    live_demo_link: "https://brainstorm-ai-seven.vercel.app/",
-    case_study_link: "",
-  },
-  {
-    name: "BloomingtonBuzz",
-    subtitle: "Real-time campus event discovery",
-    tagline: "Real-time campus event discovery with location-based recommendations.",
-    impact: "An iOS mobile app for real-time event discovery at Indiana University.",
-    description: "SwiftUI app featuring interactive mapping with MapKit and personalized, location-based event recommendations via CoreLocation, tested with over 20 peers.",
-    tags: [
-      { name: "SwiftUI", color: "blue-text-gradient" },
-      { name: "MapKit", color: "green-text-gradient" },
-      { name: "CoreLocation", color: "pink-text-gradient" },
-    ],
-    image: bloomingtonBuzzImage,
-    imagePosition: "top",
-    imageScale: 0.84,
-    frame: "phone",
-    source_code_link: "https://github.com/IshanApte/BloomingtonBuzz",
-    live_demo_link: "",
-    case_study_link: "",
-  },
-  {
     name: "Nerdling",
-    subtitle: "In-page definition assistant",
-    tagline: "Highlight any text and get it explained your way — simple, technical, or by analogy.",
-    impact: "Nerdling drops instant explanations right where you're reading, so you never lose your place switching tabs to look up a word.",
-    description: "Turns dense jargon into clear, conversational explanations using surrounding context. Four modes — Like I'm 5, Define, Analogy, Example — and a minimalist popup UI that sits naturally over the page so explanations feel built into what you're reading.",
-    videoSrc: "/videos/nerdling-demo.mp4",
-    tags: [
-      { name: "Chrome Extension", color: "blue-text-gradient" },
-      { name: "Cloudflare Workers", color: "green-text-gradient" },
-      { name: "LLM", color: "purple-text-gradient" },
+    tagline: "Get instant definitions, explanations and analogies without leaving the page.",
+    story: {
+      problem: "Looking up a word means a new tab, and you lose your place.",
+      decision: "The answer opens on the page you’re reading, and you pick how it’s explained.",
+      happened: "Published on the Chrome Web Store.",
+    },
+    tags: ["Chrome Extension", "Cloudflare Workers", "LLM"],
+    image: "/projects/nerdling.webp",
+    clip: "/projects/nerdling.mp4",
+    color: "#CDBB7C",
+    links: [
+      {
+        label: "Add to Chrome",
+        href: "https://chromewebstore.google.com/detail/nerdling-in-page-definiti/akkknmodhphepelgkikghbhphgaokdop",
+      },
     ],
-    image: nerdlingImage,
-    imagePosition: "bottom",
-    imageScale: 0.8,
-    frame: "browser",
-    source_code_link: "",
-    live_demo_link: "https://chromewebstore.google.com/detail/nerdling-in-page-definiti/akkknmodhphepelgkikghbhphgaokdop",
-    case_study_link: "",
   },
   {
     name: "Fall Into Flow",
-    subtitle: "Adaptive focus music for iOS",
-    tagline: "For people who can't focus with music, or without it.",
-    impact: "",
-    description: "Fall Into Flow is an iOS app that lets your music fade to silence over a curve you draw yourself, so a flow session ends gently instead of cutting off. Built around a single-screen drag-to-shape UI with live scrubbing preview, it turns a fade timer into a tactile, musical instrument.",
-    tags: [
-      { name: "iOS", color: "blue-text-gradient" },
-      { name: "SwiftUI", color: "green-text-gradient" },
-      { name: "AVAudioEngine", color: "pink-text-gradient" },
-    ],
-    image: fallIntoFlowImage,
-    videoSrc: "/videos/Fall_Into_Flow.mp4",
-    imagePosition: "top",
-    imageScale: 0.84,
-    frame: "phone",
-    source_code_link: "",
-    live_demo_link: "",
-    case_study_link: "",
+    tagline: "A more customizable sleep timer for the music you focus to.",
+    story: {
+      problem: "Music helps you start, then gets in the way. Timers cut it off abruptly.",
+      decision: "One control. You draw how the music fades instead of picking a cut-off time.",
+    },
+    tags: ["iOS", "SwiftUI", "AVAudioEngine"],
+    image: "/projects/flow.webp",
+    clip: "/projects/flow.mp4",
+    phone: true,
+    color: "#2860E0",
+    lightText: true,
+    links: [],
   },
-] ;
+  {
+    name: "Brainstorm AI",
+    tagline: "Puts your idea in front of four AI advisors who challenge it instead of just agreeing.",
+    story: {
+      problem: "AI tends to agree with whatever you say.",
+      decision: "Four advisors, including a Devil’s Advocate, with one to three replying each turn.",
+      happened: "Live, and open for anyone to try.",
+    },
+    tags: ["Node.js", "LangChain.js", "REST"],
+    image: "/projects/brainstorm.webp",
+    clip: "/projects/brainstorm.mp4",
+    color: "#BFE3CC",
+    links: [
+      { label: "Try it live", href: "https://brainstorm-ai-seven.vercel.app/" },
+      { label: "View code", href: "https://github.com/IshanApte/BrainstormAI" },
+    ],
+  },
+  {
+    name: "ReMind",
+    tagline: "Turns dense textbooks into a chat that stays on topic.",
+    story: {
+      problem: "You can’t tell whether an AI answer came from the book.",
+      decision: "Sources and confidence scores sit right beside the answer.",
+      happened: "Live, and open for anyone to try.",
+    },
+    tags: ["RAG", "Next.js", "LangChain"],
+    image: "/projects/remind.webp",
+    clip: "/projects/remind.mp4",
+    color: "#F08A3C",
+    links: [
+      { label: "Try it live", href: "https://remind-iota.vercel.app/" },
+      { label: "View code", href: "https://github.com/IshanApte/ReMind" },
+    ],
+  },
+  {
+    name: "BloomingtonBuzz",
+    tagline: "Finds campus events near you and shows them on a map in real time.",
+    story: {
+      problem: "It’s hard to see what’s happening near you on campus.",
+      decision: "It opens on a map and recommends events by location.",
+      happened: "Tested with more than 20 peers.",
+    },
+    tags: ["SwiftUI", "MapKit", "CoreLocation"],
+    image: bloomingtonBuzzImage,
+    phone: true,
+    color: "#A3243B",
+    lightText: true,
+    links: [{ label: "View code", href: "https://github.com/IshanApte/BloomingtonBuzz" }],
+  },
+];
 
-const processTile = {
-  text: "eclectic collection of projects",
-};
-
-export { services, technologies, experiences, testimonials, projects, processTile };
+export { services, technologies, experiences, testimonials, projects };

@@ -32,12 +32,12 @@ const Contact = () => {
         className="flex flex-col sm:flex-row items-center justify-center gap-4"
       >
         {/* Email Button */}
-        <div className="flex items-center bg-gray-100 rounded-full p-1 shadow-sm border border-gray-200">
-          <img src={gmail} alt="Email" loading="lazy" decoding="async" className="w-8 h-8 mx-2"/>
-          <span className="text-gray-800 font-mono text-lg px-3">{email}</span>
+        <div className="flex max-w-full items-center bg-gray-100 rounded-full p-1 shadow-sm border border-gray-200">
+          <img src={gmail} alt="Email" loading="lazy" decoding="async" className="w-8 h-8 mx-1 sm:mx-2"/>
+          <span className="text-gray-800 font-mono text-sm sm:text-lg px-1 sm:px-3">{email}</span>
           <button
             onClick={handleCopy}
-            className="bg-accent text-white font-semibold py-2 px-5 rounded-full shadow-md hover:bg-accent/90 transition-all duration-300"
+            className="bg-accent text-white font-semibold py-2 px-4 sm:px-5 rounded-full shadow-md hover:bg-accent/90 transition-all duration-300"
           >
             {copied ? "Copied!" : "Copy"}
           </button>
