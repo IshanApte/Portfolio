@@ -131,13 +131,15 @@ const experiences = [
     date: "April 2026 - Ongoing",
     type: "work",
     summary:
-      "Full-stack developer on a platform migration from Ruby to Java + React, owning business logic end to end and integrating it into the new system.",
+      "Full-stack engineer on the internal CRM that tracks vehicle title transfers, replacing manual paperwork for operations staff.",
     points: [
-      "Migrating core software from a legacy Ruby stack to Java and React, taking end-to-end ownership of business logic through the rebuild.",
-      "Building Java backend services and React frontend features, integrating them into the new platform.",
-      "Rewriting and reworking existing functionality into the modern system while keeping behavior intact.",
+      "Built work queues and workflow-history views (React, TypeScript, TanStack Query) on an extended Solr index, so staff can prioritise thousands of open vehicles.",
+      "Designed a ticketing framework (Postgres, scheduled Spring jobs, Redis-cached DMV rules) that escalates and closes overdue tasks automatically, with a full audit history.",
+      "Built the Title From State workflow: a task state machine, REST APIs and Kafka events that trigger correction and resubmission when a title is rejected.",
+      "Own a production domain: fix data and API issues flagged in Datadog, debug vendor integrations, and ship state-specific rule changes as title laws change.",
+      "Wrote prompt and instruction files that guide the team's AI assistants through the codebase and reviews.",
     ],
-    tags: ["Java", "React", "Ruby", "Spring", "REST APIs"],
+    tags: ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Kafka", "Solr", "Redis", "Datadog"],
   },
   {
     title: "Software Developer",

@@ -6,6 +6,27 @@ export const knowledgeBase = [
       suggestions: ["Tell me about his AI projects", "What are his technical skills?", "How can I contact him?"]
     },
   
+    // === CURRENT ROLE & WORK EXPERIENCE ===
+    {
+      keywords: ["copart", "current role", "current job", "currently", "experience", "work", "employer", "title transfer", "spring boot", "kafka", "solr", "datadog"],
+      answer: `💼 **Software Engineer at Copart** (Apr 2026 – Present):
+  
+  Full-stack engineer on the internal CRM that tracks vehicle title transfers, replacing manual paperwork for operations staff.
+  
+  • **Work queues & workflow history** (React, TypeScript, TanStack Query, Solr) so staff can prioritise thousands of open vehicles
+  • **Ticketing framework** (Postgres, Spring, Redis) that escalates and closes overdue tasks automatically
+  • **Title From State workflow**: task state machine, REST APIs and Kafka events that handle rejected titles
+  • **Production ownership**: Datadog issues, vendor integrations, and state-specific rule changes
+  • **AI tooling**: prompt and instruction files that guide the team's AI assistants
+  
+  **Tech Stack**: Java, Spring Boot, React, TypeScript, PostgreSQL, Kafka, Solr, Redis, Datadog
+  
+  **Previously**: Software Developer at Indiana University Bloomington (Jun 2025 – Mar 2026)
+  
+  💼 [Connect on LinkedIn](https://www.linkedin.com/in/ishan-apte-1489a9213/)`,
+      suggestions: ["What are his technical skills?", "Tell me about his AI projects", "How can I contact him?"]
+    },
+  
     // === AI & MACHINE LEARNING PROJECTS ===
     {
       keywords: ["brainstormai", "ai projects", "artificial intelligence", "langchain", "langgraph", "anti-pandering"],
@@ -91,7 +112,7 @@ export const knowledgeBase = [
   • **20+ user testing sessions** with peer feedback
   • **Modern iOS practices**: MVVM, Swift Package Manager
   
-  **Current Work**: Now developing the next version as Software Developer at IU!
+  **What came next**: As a Software Developer at IU (Jun 2025 – Mar 2026), he built a full-stack campus event discovery app with React, Node/Express and PostgreSQL
   
   🔗 [View on GitHub](https://github.com/IshanApte/BloomingtonBuzz)`,
       suggestions: ["What other projects has he built?", "Tell me about his iOS work"]
@@ -102,12 +123,12 @@ export const knowledgeBase = [
       keywords: ["skills", "technical", "programming languages", "technologies", "expertise", "stack"],
       answer: `💻 **Technical Skills Overview**:
   
-  **Languages**: Python, JavaScript, Node.js, C++, SQL
+  **Languages**: Java, TypeScript, JavaScript, Python, C++, SQL
   **AI/ML**: TensorFlow, PyTorch, LangChain, LangGraph, NLP, GPT, RAG
-  **Web**: MERN Stack, React, Express.js, RESTful APIs, OAuth
+  **Web**: React, Spring Boot, Node.js, Express.js, TanStack Query, RESTful APIs, OAuth
   **Mobile**: SwiftUI, CoreLocation, MapKit, MVVM
-  **Databases**: MongoDB, MySQL, Elasticsearch, DynamoDB, Redis
-  **Tools**: Git, Docker, CI/CD, AWS EC2, Kafka, Spark
+  **Databases & Search**: PostgreSQL, MongoDB, MySQL, Redis, Solr, Elasticsearch, DynamoDB
+  **Tools**: Git, Docker, CI/CD, AWS EC2, Kafka, Spark, Datadog
   
   **Specializations**: 
   🤖 AI Engineering (85% NLP accuracy achieved)
@@ -120,13 +141,13 @@ export const knowledgeBase = [
   
     // === EDUCATION ===
     {
-      keywords: ["education", "school", "degree", "university", "study", "indiana", "pune"],
+      keywords: ["education", "school", "degree", "university", "study", "indiana", "pune", "graduate", "graduation", "may 2025"],
       answer: `🎓 **Education**:
   
   **MS Computer Science** | Indiana University Bloomington (Aug 2023 - May 2025)
   • **Coursework**: AI, Machine Learning, Advanced Database Concepts
-  • **Current Focus**: Knowledge-based AI, Software Engineering
-  • **Expected Graduation**: May 2025
+  • **Focus**: Knowledge-based AI, Software Engineering
+  • **Graduated**: May 2025
   
   **Bachelor's Computer Engineering** | Pune Institute of Computer Technology (Aug 2019 - May 2023)
   • **Minors**: Cybersecurity
@@ -138,7 +159,7 @@ export const knowledgeBase = [
   
     // === ACHIEVEMENTS & AWARDS ===
     {
-      keywords: ["awards", "achievements", "hackathon", "published", "paper", "runner-up", "accomplishments"],
+      keywords: ["awards", "achievements", "hackathon", "published", "paper", "runner-up", "accomplishments", "competition"],
       answer: `🏆 **Awards & Achievements**:
   
   • **PICT Hackathon 2022 Runner-up**: Home Security Device using smartphones
@@ -147,7 +168,7 @@ export const knowledgeBase = [
   • **Academic Excellence**: 88% accuracy in weather classification research
   • **Community Impact**: EventCraft reduced planning time by 35% for IMU Catering
   
-  **Current Recognition**: Developing official iOS app for Indiana University`,
+  **At Indiana University**: Built a campus event discovery app helping 40,000+ students find nearby events`,
       suggestions: ["Tell me about his current projects", "How can I contact him?", "What are his technical skills?"]
     },
   
@@ -166,25 +187,22 @@ export const knowledgeBase = [
   🚀 ishan.apte01@gmail.com
   📋 [View all projects](https://github.com/IshanApte)
   
-  **Status**: Actively seeking SDE and AI Engineering roles (Graduating May 2025)`,
+  **Status**: Software Engineer at Copart (since April 2026)`,
       suggestions: ["Tell me about his projects", "What are his skills?", "Is he available for work?"]
     },
   
     // === AVAILABILITY & OPPORTUNITIES ===
     {
-      keywords: ["available", "hiring", "job", "opportunity", "work", "employment", "graduate", "may 2025"],
+      keywords: ["available", "hiring", "job", "opportunity", "employment"],
       answer: `✅ **Availability & Opportunities**:
   
-  **Status**: Actively seeking Software Developer and AI Engineer positions
-  **Graduation**: May 2025 from Indiana University Bloomington
-  **Available**: Open to full-time opportunities
+  **Status**: Currently a Software Engineer at Copart (since April 2026)
+  **Opportunities**: The best way to ask about roles or collaborations is to contact Ishan directly
   
   **What he brings**:
   🤖 **AI Engineering**: 85% accuracy NLP systems, LangGraph expertise
-  🌐 **Full-stack Development**: MERN stack, 300+ requests/min capability  
+  🌐 **Full-stack Development**: Java/Spring Boot, React, TypeScript, MERN stack
   📱 **Mobile Development**: iOS with SwiftUI, user-tested applications
-  
-  **Ready for**: Full-time roles starting Summer 2025
   
   📧 ishan.apte01@gmail.com | 💼 [View LinkedIn](https://www.linkedin.com/in/ishan-apte-1489a9213/)`,
       suggestions: ["Tell me about his AI projects", "What are his technical skills?", "Show me his portfolio"]
