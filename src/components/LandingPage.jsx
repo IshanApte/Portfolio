@@ -4,7 +4,12 @@ import { styles } from '../styles';
 
 // Always exactly one screen tall (taller only if the text can't fit). On phones the
 // photo fills whatever the text leaves; from tablets up, type and photo scale with the screen.
-const LandingPage = () => (
+// Split into letters for the entrance; screen readers get the plain name instead.
+const NAME = ['Ishan', 'Apte'];
+
+const LandingPage = () => {
+  let n = 0;
+  return (
   <div
     className={`${styles.paddingX} max-w-[90rem] min-h-[100svh] mx-auto pt-24 pb-6 grid gap-8
                 grid-rows-[auto_minmax(15rem,1fr)]
@@ -12,7 +17,19 @@ const LandingPage = () => (
   >
     <div className="hero-text">
       <h1 className="text-text-primary font-bold leading-none tracking-[-0.03em] text-[clamp(44px,min(7vw,13svh),7rem)]">
-        Ishan Apte<span className="sr-only">, Software Engineer</span>
+        <span className="sr-only">Ishan Apte, Software Engineer</span>
+        <span aria-hidden="true">
+          {NAME.map((word, w) => (
+            <React.Fragment key={word}>
+              {w > 0 && ' '}
+              <span className="hero-word">
+                {[...word].map((ch) => (
+                  <span key={n} className="hero-l" style={{ '--i': n++ }}>{ch}</span>
+                ))}
+              </span>
+            </React.Fragment>
+          ))}
+        </span>
       </h1>
       <p className="mt-5 max-w-[26em] text-text-primary text-[clamp(18px,min(1.8vw,3svh),1.75rem)] leading-normal [text-wrap:balance]">
         Full-stack software engineer{' '}
@@ -40,17 +57,18 @@ const LandingPage = () => (
       </div>
     </div>
 
-    <div className="relative md:aspect-[4/5] md:w-[min(42vw,calc((100svh-12rem)*0.8),36rem)]">
+    <div className="hero-photo relative overflow-hidden rounded-[22px] md:aspect-[4/5] md:w-[min(42vw,calc((100svh-12rem)*0.8),36rem)]">
       <img
         src="/hero.webp"
         alt="Ishan Apte smiling on a hillside road at sunset"
-        width="630"
-        height="787"
+        width="1260"
+        height="1574"
         fetchpriority="high"
         className="absolute inset-0 w-full h-full object-cover object-[50%_20%] rounded-[22px]"
       />
     </div>
   </div>
-);
+  );
+};
 
 export default LandingPage;
