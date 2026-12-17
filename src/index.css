@@ -11,12 +11,6 @@
   color-scheme: light;
 }
 
-.hash-span {
-  margin-top: -100px;
-  padding-bottom: 100px;
-  display: block;
-}
-
 .black-gradient {
   background: #ffffff; /* fallback for old browsers */
   background: -webkit-linear-gradient(
@@ -225,12 +219,56 @@
   background: #F9FAFB; /* Main canvas background */
 }
 
-/* Hides the hero heading via CSS (not a blocking layout effect) until the GSAP
-   SplitText intro takes over, so first paint never waits on JS. Reduced-motion
-   users skip the animation entirely and see the heading immediately. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-heading-anim {
-    opacity: 0;
+/* Above laptop size the whole page grows with the screen, up to 125%, so a big
+   monitor shows the same layout instead of a small one with wide margins. */
+html { font-size: clamp(100%, min(100vw / 90, 100svh / 50), 125%); }
+
+/* Shared by every section, so headings and buttons look the same everywhere. */
+@layer components {
+  .section-heading {
+    max-width: 13em;
+    margin-bottom: clamp(24px, 3vw, 40px);
+    color: #0f172a;
+    font-size: clamp(32px, 5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.625rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 999px;
+    color: #0f172a;
+    font-weight: 600;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .btn:hover { border-color: #0f172a; }
+  .btn-main { border-color: #2563eb; background: #2563eb; color: #fff; }
+  .btn-main:hover { border-color: #1d4ed8; background: #1d4ed8; }
+  .btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
 }
 
+/* Anchor links stop with the heading just below the fixed menu. */
+section[id] { scroll-margin-top: 3rem; }
+@media (min-width: 640px) {
+  section[id] { scroll-margin-top: 1.5rem; }
+}
+
+/* CSS only, so the hero never waits on JavaScript to appear. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * { animation: hero-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .hero-text > :nth-child(2) { animation-delay: 60ms; }
+  .hero-text > :nth-child(3) { animation-delay: 120ms; }
+  .hero-text > :nth-child(4) { animation-delay: 180ms; }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}

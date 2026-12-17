@@ -1,202 +1,98 @@
-import React, { useState, useEffect } from "react";
-import { Link as RouterLink } from "react-router-dom";
-import { Link as ScrollLink } from 'react-scroll';  // Import from react-scroll
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 import { styles } from "../styles";
 import { navLinks } from "../constants";
-import { menu, close } from "../assets";
-import logo from '../assets/LOGO.webp';
+import logo from "../assets/LOGO.webp";
+import VoiceNav from "./VoiceNav";
+
+const ResumeLink = ({ className }) => (
+  <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={className}>
+    Resume
+    <span className="sr-only"> (opens in a new tab)</span>
+  </a>
+);
+
+const focusRing =
+  "rounded focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY >= 150);
-    };
-    
-    // Check initial scroll position
+    const handleScroll = () => setScrolled(window.scrollY > 8);
     handleScroll();
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Full navbar content component
-  const FullNavbar = () => (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      className={`${styles.paddingX} w-full flex items-center py-5 fixed top-0 z-20 bg-transparent backdrop-blur-sm`}
-    >
-      <div className='w-full flex justify-between items-center max-w-[90rem] mx-auto'>
-        <RouterLink
-          to='/'
-          className='flex items-center gap-2'
-          onClick={() => {
-            setActive("");
-            window.location.reload();
-          }}
-        >
-          <img src={logo} alt='logo' className='w-9 h-9 object-contain' />
-        </RouterLink>
-
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
-          {navLinks.map((nav) => (
-            <li key={nav.id} className={`relative group ${nav.id === active ? 'text-active' : ''}`}>
-              {nav.subLinks ? (
-                <>
-                  <button 
-                    className={`cursor-pointer ${nav.color ? nav.color : ''} flex items-center`}
-                    onClick={() => {
-                      setActive(nav.id);
-                    }}
-                  >
-                    {nav.title}
-                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                  </button>
-                </>
-              ) : nav.href && (nav.href.startsWith("http") || nav.href.endsWith(".pdf")) ? (
-                <a
-                  href={nav.href}
-                  target={nav.target || "_blank"}
-                  rel="noopener noreferrer"
-                  className={nav.color ? nav.color : 'text-text-primary'}
-                  onClick={() => setActive(nav.id)}
-                >
-                  {nav.title}
-                </a>
-              ) : nav.href && nav.href.startsWith("/") ? (
-                <RouterLink
-                  to={nav.href}
-                  className={nav.color ? nav.color : 'text-text-primary'}
-                  onClick={() => setActive(nav.id)}
-                >
-                  {nav.title}
-                </RouterLink>
-              ) : (
-                <ScrollLink
-                  to={nav.href}
-                  smooth={true}
-                  duration={500}
-                  className="cursor-pointer text-text-primary"
-                  onClick={() => setActive(nav.id)}
-                >
-                  {nav.title}
-                </ScrollLink>
-              )}
-            </li>
-          ))}
-        </ul>
-
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className={`w-[28px] h-[28px] object-contain ${toggle ? "text-white" : "text-text-primary"}`}
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } 
-            p-6 bg-white absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl shadow-lg`}
-          >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
-              {navLinks.map((nav) => (
-                <li key={nav.id}>
-                  {nav.subLinks ? (
-                    <span 
-                      className={`font-medium cursor-default ${nav.color ? nav.color : 'text-text-primary'}`}
-                      onClick={() => {
-                        setActive(nav.id); 
-                      }}
-                    >
-                      {nav.title}
-                    </span>
-                  ) : nav.href && (nav.href.startsWith("http") || nav.href.endsWith(".pdf")) ? (
-                    <a
-                      href={nav.href}
-                      target={nav.target || "_blank"}
-                      rel="noopener noreferrer"
-                      className={nav.color ? nav.color : 'text-text-primary'}
-                      onClick={() => {
-                        setToggle(false);
-                        setActive(nav.id);
-                      }}
-                    >
-                      {nav.title}
-                    </a>
-                  ) : nav.href && nav.href.startsWith("/") ? (
-                    <RouterLink
-                      to={nav.href}
-                      className={nav.color ? nav.color : 'text-text-primary'}
-                      onClick={() => {
-                        setToggle(false);
-                        setActive(nav.id);
-                      }}
-                    >
-                      {nav.title}
-                    </RouterLink>
-                  ) : (
-                    <a
-                      href={`#${nav.href}`}
-                      className={nav.color ? nav.color : 'text-text-primary'}
-                      onClick={() => {
-                        setToggle(false);
-                        setActive(nav.id);
-                      }}
-                    >
-                      {nav.title}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </motion.nav>
-  );
-
-  // Minimal logo component
-  const MinimalLogo = () => (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      className={`${styles.paddingX} fixed top-0 z-20 py-5`}
-    >
-      <RouterLink
-        to='/'
-        className='flex items-center gap-2'
-        onClick={() => {
-          setActive("");
-          window.location.reload();
-        }}
-      >
-        <img src={logo} alt='logo' className='w-9 h-9 object-contain' />
-      </RouterLink>
-    </motion.div>
-  );
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (e) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   return (
-    <>
-      <AnimatePresence mode="wait">
-        {scrolled ? (
-          <FullNavbar key="full-navbar" />
-        ) : (
-          <MinimalLogo key="minimal-logo" />
-        )}
-      </AnimatePresence>
-    </>
+    // The edge shows only once the page runs underneath.
+    <nav
+      aria-label="Main"
+      className={`fixed inset-x-0 top-0 z-20 bg-background border-b transition-colors duration-200 ${
+        scrolled || menuOpen ? "border-[#d8dee8]" : "border-transparent"
+      }`}
+    >
+      <div className={`${styles.paddingX} flex items-center justify-between h-16 max-w-[90rem] mx-auto`}>
+        <Link
+          to="/"
+          aria-label="Ishan Apte, back to top"
+          className={focusRing}
+          onClick={() => {
+            closeMenu();
+            window.scrollTo({ top: 0 });
+          }}
+        >
+          <img src={logo} alt="" width="36" height="36" className="w-9 h-9 object-contain" />
+        </Link>
+
+        <div className="hidden md:flex items-center gap-5 lg:gap-8">
+          {navLinks.map(({ title, href }) => (
+            <a key={href} href={href} className={`text-text-primary hover:text-accent transition-colors ${focusRing}`}>
+              {title}
+            </a>
+          ))}
+          <ResumeLink className={`text-text-primary hover:text-accent transition-colors ${focusRing}`} />
+          {pathname === "/" && <VoiceNav />}
+        </div>
+
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="phone-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className={`md:hidden flex items-center justify-center w-11 h-11 -mr-2.5 text-text-primary ${focusRing}`}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+          </svg>
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div id="phone-menu" className={`${styles.paddingX} md:hidden flex flex-col items-start pb-4`}>
+          {navLinks.map(({ title, href }) => (
+            <a key={href} href={href} onClick={closeMenu} className={`w-full py-2.5 text-lg text-text-primary ${focusRing}`}>
+              {title}
+            </a>
+          ))}
+          <ResumeLink className={`w-full py-2.5 text-lg text-text-primary ${focusRing}`} />
+          {pathname === "/" && <VoiceNav onNavigate={closeMenu} />}
+        </div>
+      )}
+    </nav>
   );
 };
 

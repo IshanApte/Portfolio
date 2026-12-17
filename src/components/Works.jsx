@@ -4,7 +4,7 @@ import { createPortal, flushSync } from "react-dom";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import ProjectScene, { prefersReducedMotion } from "./ProjectScene";
-import ProjectView from "./ProjectView";
+import ProjectView, { Arrow } from "./ProjectView";
 import "./Works.css";
 
 // The first project leads, the next two are medium, the rest are small.
@@ -20,6 +20,7 @@ const ProjectCard = ({ project, size, onOpen, cardRef, sceneRef }) => (
         </button>
       </h3>
       <p className="pj-muted">{project.tagline}</p>
+      {project.proof && <p className="pj-proof">{project.proof}</p>}
     </div>
   </article>
 );
@@ -34,7 +35,7 @@ const Works = () => {
   const [closing, setClosing] = useState(false);
   const isOpen = openIndex !== null;
 
-  // Slow rise: each piece drifts up once, as it first scrolls into view.
+  // Each piece rises a little, once, as it first scrolls into view.
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
@@ -45,12 +46,12 @@ const Works = () => {
           observer.unobserve(target);
           target.animate(
             [
-              { opacity: 0, transform: "translateY(48px)" },
+              { opacity: 0, transform: "translateY(16px)" },
               { opacity: 1, transform: "none" },
             ],
             {
-              duration: 3200,
-              delay: order * 320,
+              duration: 500,
+              delay: order * 60,
               easing: "cubic-bezier(0.16, 1, 0.3, 1)",
               fill: "backwards",
             }
@@ -107,7 +108,7 @@ const Works = () => {
 
   return (
     <>
-      <h2 ref={headingRef} className="pj-heading">
+      <h2 ref={headingRef} className="section-heading">
         Things I’ve Built
       </h2>
 
@@ -138,20 +139,18 @@ const Works = () => {
           document.body
         )}
 
-      <div className="mt-16 text-center">
-        <a
-          href="https://github.com/IshanApte"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block bg-accent text-white font-bold py-4 px-10 rounded-full
-                     hover:bg-accent/90 transition-all duration-300
-                     shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-        >
-          View More on GitHub
-        </a>
-      </div>
+      <a
+        href="https://github.com/IshanApte"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pj-link pj-forward mt-8"
+      >
+        More on GitHub
+        <span className="sr-only"> (opens in a new tab)</span>
+        <Arrow />
+      </a>
     </>
   );
 };
 
-export default SectionWrapper(Works, "projects");
+export default SectionWrapper(Works);

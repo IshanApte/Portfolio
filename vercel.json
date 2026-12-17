@@ -1,4 +1,15 @@
 {
+  "headers": [
+    {
+      "source": "/resume.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Ishan-Apte-Resume.pdf\""
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|@|.*\\.).*)",

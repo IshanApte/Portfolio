@@ -1,121 +1,32 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import FloatingChatbotContent from './FloatingChatbotContent';
 
 const FloatingChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [hasNewMessage, setHasNewMessage] = useState(false);
-  const [showPrompt, setShowPrompt] = useState(false);
-
-  // Show the initial prompt after 10 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!isOpen) {
-        setShowPrompt(true);
-        setHasNewMessage(true);
-      }
-    }, 10000);
-
-    return () => clearTimeout(timer);
-  }, [isOpen]);
-
-  // Hide prompt after 5 seconds
-  useEffect(() => {
-    if (showPrompt) {
-      const timer = setTimeout(() => {
-        setShowPrompt(false);
-      }, 5000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [showPrompt]);
 
   const handleToggleChat = () => {
     setIsOpen(!isOpen);
-    setHasNewMessage(false);
-    setShowPrompt(false);
   };
 
   return (
     <>
-      {/* Floating Chat Bubble */}
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
-        {/* Chat Prompt Bubble */}
-        <AnimatePresence>
-          {showPrompt && !isOpen && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 20 }}
-              className="absolute bottom-16 right-0 bg-white rounded-lg shadow-lg p-3 max-w-xs border border-gray-200 mb-2"
-            >
-              <div className="text-sm text-gray-700">
-                <p className="font-medium text-blue-600">👋 Want to learn more about my experience?</p>
-                <p className="text-xs text-gray-500 mt-1">Ask me anything!</p>
-              </div>
-              {/* Speech bubble tail */}
-              <div className="absolute bottom-0 right-4 transform translate-y-1/2 rotate-45 w-2 h-2 bg-white border-r border-b border-gray-200"></div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Chat Button */}
-        <motion.button
+      {!isOpen && (
+        <button
+          type="button"
           onClick={handleToggleChat}
-          className="relative bg-orange-500 hover:bg-orange-600 text-white rounded-full p-5 shadow-lg transition-colors duration-200"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          animate={{
-            boxShadow: [
-              "0 10px 25px rgba(249, 115, 22, 0.3)",
-              "0 10px 25px rgba(249, 115, 22, 0.6), 0 0 30px rgba(249, 115, 22, 0.4)",
-              "0 10px 25px rgba(249, 115, 22, 0.3)",
-              "0 10px 25px rgba(249, 115, 22, 0.6), 0 0 30px rgba(249, 115, 22, 0.4)",
-              "0 10px 25px rgba(249, 115, 22, 0.3)",
-              "0 10px 25px rgba(249, 115, 22, 0.6), 0 0 30px rgba(249, 115, 22, 0.4)",
-              "0 10px 25px rgba(249, 115, 22, 0.3)"
-            ]
-          }}
-          transition={{
-            boxShadow: {
-              duration: 8,
-              times: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 1],
-              repeat: Infinity,
-              repeatDelay: 15
-            }
-          }}
+          aria-label="Ask about my work"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:px-5
+                     rounded-full bg-white border border-[#d8dee8] text-text-primary font-medium
+                     shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.08)] hover:border-text-primary transition-colors
+                     focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent"
         >
-          {/* Notification Badge */}
-          {hasNewMessage && (
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-pulse"></div>
-          )}
-          
-          {/* Chat Icon */}
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            width="28" 
-            height="28" 
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="currentColor" 
-            strokeWidth="2" 
-            strokeLinecap="round" 
-            strokeLinejoin="round"
-            className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-          >
-            {isOpen ? (
-              <path d="M18 6L6 18M6 6l12 12" />
-            ) : (
-              <>
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                <circle cx="12" cy="12" r="1" />
-                <circle cx="8" cy="12" r="1" />
-                <circle cx="16" cy="12" r="1" />
-              </>
-            )}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
           </svg>
-        </motion.button>
-      </div>
+          <span className="hidden sm:inline">Ask about my work</span>
+        </button>
+      )}
 
       {/* Chat Modal */}
       <AnimatePresence>
@@ -153,6 +64,7 @@ const FloatingChatbot = () => {
                   onClick={handleToggleChat}
                   className="text-gray-400 hover:text-gray-600 transition-colors p-2 hover:bg-gray-200 rounded-full flex-shrink-0 ml-3"
                   title="Close chat"
+                  aria-label="Close chat"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M18 6L6 18M6 6l12 12" />
@@ -172,4 +84,4 @@ const FloatingChatbot = () => {
   );
 };
 
-export default FloatingChatbot; 
+export default FloatingChatbot;

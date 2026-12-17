@@ -8,7 +8,7 @@ module.exports = {
         // New color theme
         background: "#F9FAFB",
         "text-primary": "#0F172A",
-        "text-secondary": "#64748B",
+        "text-secondary": "#526077",
         accent: "#2563EB",
         "accent-light": "#DBEAFE",
         

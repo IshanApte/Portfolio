@@ -25,27 +25,9 @@ import superAgentImage from '../assets/gmailagent.png';
 
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-    href: "top",
-  },
-  {
-    id: "projects",
-    title: "Selected Works",
-    href: "projects",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-    href: "contact",
-  },
-  // {
-  //   id: "blog",
-  //   title: "Blog",
-  //   href: "/blog",
-  //   color: "text-[#2962FF]",
-  // },
+  { title: "Projects", href: "/#projects" },
+  { title: "Experience", href: "/#experience" },
+  { title: "Contact", href: "/#contact" },
 ];
 
 const services = [
@@ -124,7 +106,7 @@ const experiences = [
   {
     title: "Software Engineer",
     company_name: "Copart",
-    date: "April 2026 - Ongoing",
+    date: "Apr 2026 – Present",
     type: "work",
     summary:
       "Full-stack engineer on the internal CRM that tracks vehicle title transfers, replacing manual paperwork for operations staff.",
@@ -140,7 +122,7 @@ const experiences = [
   {
     title: "Software Developer",
     company_name: "Indiana University Bloomington",
-    date: "June 2025 - March 2026",
+    date: "Jun 2025 – Mar 2026",
     type: "work",
     points: [
       "Built a full-stack campus event discovery app (React, Node/Express, PostgreSQL) helping 40,000+ students find nearby events by location and interest, with a map-and-details UI and location-aware recommendations.",
@@ -152,7 +134,7 @@ const experiences = [
   {
     title: "M.S. Computer Science",
     company_name: "Indiana University Bloomington",
-    date: "August 2023 - May 2025",
+    date: "Aug 2023 – May 2025",
     type: "education",
     summary: "Luddy School of Informatics, Computing, and Engineering. GPA 3.6 / 4.0.",
     points: [
@@ -163,10 +145,10 @@ const experiences = [
   {
     title: "Machine Learning Engineer",
     company_name: "Pune Institute of Computer Technology",
-    date: "Jan 2023 - Aug 2023",
+    date: "Jan 2023 – Aug 2023",
     type: "work",
     points: [
-      "Trained a CNN for weather-condition classification, reaching 88% accuracy across 5,000+ images and improving project outcomes by ~30%.",
+      "Trained a CNN for weather-condition classification, reaching 88% accuracy across 5,000+ images.",
       "Optimized model performance with research teams through hyperparameter tuning and cross-validation, improving reliability by 15%.",
       "Coordinated across teams to share findings and keep the project moving.",
     ],
@@ -175,7 +157,7 @@ const experiences = [
   {
     title: "Web Developer Intern",
     company_name: "FinQuest India",
-    date: "Jan 2022 - Sep 2022",
+    date: "Jan 2022 – Sep 2022",
     type: "work",
     points: [
       "Built a responsive React.js UI for a news platform publishing 50+ articles/day with an accessible grid layout.",
@@ -187,7 +169,7 @@ const experiences = [
   {
     title: "B.E. Computer Engineering",
     company_name: "Pune Institute of Computer Technology",
-    date: "August 2019 - May 2023",
+    date: "Aug 2019 – May 2023",
     type: "education",
     summary: "CGPA 8.88 / 10 — First Class with Distinction. Honours (minor) in Cyber Security, 20 credits.",
     points: [
@@ -233,13 +215,15 @@ const testimonials = [
 
 // Display order: the first project is the large card, the next two are medium,
 // the rest are small. `tagline` says what the project does, on its card and in
-// the project view. `story` is the thinking behind it, shown in the project view;
+// the project view. `proof` is one checkable fact for the card; leave it out until
+// there is one. `story` is the thinking behind it, shown in the project view;
 // leave `happened` out until there is something real to say. The first link is the
 // main call to action.
 const projects = [
   {
     name: "Nerdling",
     tagline: "Get instant definitions, explanations and analogies without leaving the page.",
+    proof: "On the Chrome Web Store",
     story: {
       problem: "Looking up a word means a new tab, and you lose your place.",
       decision: "The answer opens on the page you’re reading, and you pick how it’s explained.",
@@ -274,6 +258,7 @@ const projects = [
   {
     name: "Brainstorm AI",
     tagline: "Puts your idea in front of four AI advisors who challenge it instead of just agreeing.",
+    proof: "Live on the web",
     story: {
       problem: "AI tends to agree with whatever you say.",
       decision: "Four advisors, including a Devil’s Advocate, with one to three replying each turn.",
@@ -291,6 +276,7 @@ const projects = [
   {
     name: "ReMind",
     tagline: "Turns dense textbooks into a chat that stays on topic.",
+    proof: "Live on the web",
     story: {
       problem: "You can’t tell whether an AI answer came from the book.",
       decision: "Sources and confidence scores sit right beside the answer.",
@@ -308,6 +294,7 @@ const projects = [
   {
     name: "BloomingtonBuzz",
     tagline: "Finds campus events near you and shows them on a map in real time.",
+    proof: "Tested with more than 20 peers",
     story: {
       problem: "It’s hard to see what’s happening near you on campus.",
       decision: "It opens on a map and recommends events by location.",
